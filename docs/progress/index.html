@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blistra · Progress log</title>
+<style>
+  :root { --green:#2E6B5E; --light:#EEF4F2; --grey:#555; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+         color:#1b1b1b; line-height:1.55; background:#fafafa; }
+  header { background:var(--green); color:#fff; padding:36px 20px 28px; }
+  header .wrap, main { max-width:760px; margin:0 auto; }
+  header h1 { margin:0 0 6px; font-size:1.9rem; }
+  header p { margin:0; opacity:.9; }
+  main { padding:24px 20px 60px; }
+  .status { background:var(--light); border-left:4px solid var(--green); padding:14px 16px; border-radius:6px; margin-bottom:28px; }
+  .status b { color:var(--green); }
+  h2 { color:var(--green); margin:34px 0 12px; font-size:1.25rem; }
+  .entry { background:#fff; border:1px solid #dde6e3; border-radius:8px; padding:16px 18px; margin:0 0 14px; }
+  .entry time { display:block; font-size:.85rem; font-weight:600; color:var(--green); letter-spacing:.02em; margin-bottom:4px; }
+  .entry h3 { margin:0 0 6px; font-size:1.05rem; }
+  .entry p { margin:6px 0; }
+  .entry img { width:100%; border-radius:6px; margin-top:8px; border:1px solid #e3e3e3; }
+  .tag { display:inline-block; font-size:.75rem; padding:1px 8px; border-radius:10px; background:var(--light); color:var(--green); margin-right:4px; }
+  .tag.fail { background:#fbecea; color:#a23b2c; }
+  ul.links { padding-left:18px; }
+  a { color:var(--green); }
+  footer { color:var(--grey); font-size:.85rem; text-align:center; padding:20px; }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>Blistra · Progress log</h1>
+  <p>An open-source pill box any family can build. Newest updates first.</p>
+</div></header>
+
+<main>
+  <div class="status">
+    <b>Where things stand:</b> the app is online; the S-pill dispenser (v1.3) is designed and in its second round of test prints.
+    Nothing has been used by a patient yet. Next: bench tests of motors and scale, then real pills, then two or three local families.
+  </div>
+
+  <!--
+    HOW TO ADD AN UPDATE
+    Copy one <article class="entry"> block, paste it right below this comment (newest first),
+    change the date, title and text. To add a photo, upload it to this same folder (docs/progress)
+    and write <img src="name.jpg" alt="short description">.
+    Tags: <span class="tag">build</span>, <span class="tag">test</span>, <span class="tag fail">problem</span>
+  -->
+
+  <article class="entry">
+    <time>28 November 2026</time>
+    <h3>Second round of printing started</h3>
+    <span class="tag">build</span>
+    <p>The library's Flashforge Adventurer 5M is printing the base of v1.3 with the settings corrected after the first failures.</p>
+  </article>
+
+  <article class="entry">
+    <time>Late November 2026</time>
+    <h3>First test print: four problems no simulation predicted</h3>
+    <span class="tag fail">problem</span><span class="tag">test</span>
+    <p>The test rig was too fragile and broke when I removed the supports; one part fused to its supports; the gear skipped a tooth because the thin rig flexed under the motor's load; one layer of the wheel printed badly.</p>
+    <p>Changes: a rig that prints lying flat without supports, a 0.2–0.25 mm gap between supports and parts, a 6 mm wall with ribs, and gears printed at higher precision.</p>
+    <img src="print.jpg" alt="First test print in orange PLA: wheel, cassette, Geneva drive, pinion and test rig">
+  </article>
+
+  <article class="entry">
+    <time>25 November 2026</time>
+    <h3>v1.3: narrower and easier for stiff fingers</h3>
+    <span class="tag">build</span>
+    <p>The side pockets of v1.2 collected dust and were hard for stiff fingers. I moved the two motors to opposite sides, one at the back and one at the front: the box went from 64.2 to 52.9 mm wide (−18%) and tips over only past 41°.</p>
+    <img src="timeline.jpg" alt="Six versions of the pill box, from v0.5 to v1.3">
+  </article>
+
+  <article class="entry">
+    <time>18 November 2026</time>
+    <h3>v1.2 and the parts order</h3>
+    <span class="tag">build</span>
+    <p>Redesigned around the 28BYJ-48 stepper motors I could actually get. Ordered the remaining parts (load cell, HX711, ESP32-S3, drivers). Recovered steel rods, switches and LEDs from broken DVD drives.</p>
+  </article>
+
+  <article class="entry">
+    <time>14 November 2026</time>
+    <h3>Everything published as open source</h3>
+    <span class="tag">decision</span>
+    <p>Similar dispensers were already patented, filing would cost €1,400, and a Fab Lab refused to print a patented design. I published hardware, software and documentation under CERN-OHL-S, MIT and CC BY-SA.</p>
+  </article>
+
+  <article class="entry">
+    <time>October – November 2026</time>
+    <h3>From an app to a dispenser that weighs every dose</h3>
+    <span class="tag">design</span>
+    <p>The web app reminds, but cannot know a dose was taken. The dispenser adds a Geneva drive (exactly 24° per step, locked even without power) and a 100 g scale that checks every dose before it reaches the cup. In 20,000 simulated doses the check stopped 98.6% of wrong doses; real-pill tests are next.</p>
+  </article>
+
+  <h2>Try it</h2>
+  <ul class="links">
+    <li><a href="https://tigrisxvi.github.io/blistra/">Web app (demo mode, no account needed)</a></li>
+    <li><a href="../modello-3d/v13.html">Interactive 3D model, v1.3</a></li>
+    <li><a href="https://github.com/tigrisXVI/s-pill-the-tea">CAD, simulations and print files on GitHub</a></li>
+  </ul>
+</main>
+<footer>Blistra is open source. Built in Salò, Italy.</footer>
+</body>
+</html>
