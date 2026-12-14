@@ -35,6 +35,10 @@ It is made for the people we owe the most to: older adults, people living with a
 
 Commercial carousel dispensers do exist. A typical wireless model sells for around €150, holds 28 compartments, sounds its alarms and locks with a metal key. They are good products — but they still ask the user to tip a tray of pills into an unsteady palm, and they cannot be opened, repaired or adapted by the people who use them. S-pill the tea asks a different question: *what if the box did the hardest part itself, and anyone were free to build it?*
 
+## New in v2.1: redesigned to print and assemble
+
+v1.4 could not be assembled and needed too many supports, so the box was redesigned from zero. v2.1 has 22 parts that print flat without supports (84 automatic checks, all green), a separate shell and a central frame that everything mounts on from outside. It keeps the Geneva drives and the weighing of every dose, adds the sensors to the model, and comes with the ESP32-S3 firmware that talks to the Blistra app plus a simulator that runs it on a computer. Everything is in [`v21/`](v21/LEGGIMI.md). Viewer: [3D model v2.1](https://tigrisxvi.github.io/s-pill-the-tea/modello-3d/v21.html).
+
 ## New in v1.3: narrower, with wheels that stand out
 
 v1.3 is v1.2 with **half-turn symmetry**: the left wheel has its stepper and top refill at the back, the right wheel at the front. The steppers face the centre and each motor body sits above the other wheel, so the shell is back to 52.9 mm wide (v1.2 was 64.2 mm) and the cassettes stand out 2 mm from the sides with a rim. The display moves to the front, below the wheels. The wheel axles and Geneva-drive pins can be cut from the steel guide rods of old DVD drives: their holes are printed at 2.8 mm and drilled to size. Model in `cad/spill_v13.py`, checks in `cad/controlli_v13.py` (all green), print files and a test rig in [`v13/`](v13/LEGGIMI.md). Viewer: [3D model v1.3](https://tigrisxvi.github.io/s-pill-the-tea/modello-3d/v13.html).

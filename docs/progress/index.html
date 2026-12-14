@@ -37,8 +37,8 @@
 
 <main>
   <div class="status">
-    <b>Where things stand:</b> the app is online; the S-pill dispenser (v1.3) is designed and in its second round of test prints.
-    Nothing has been used by a patient yet. Next: bench tests of motors and scale, then real pills, then two or three local families.
+    <b>Where things stand:</b> the app is online (version 3.6) and safer than before; the S-pill dispenser has been redesigned from scratch (v2.1) after v1.4 proved impossible to print and assemble, and its first parts are being printed.
+    Nothing has been used by a patient yet. Next: a full v2.1 print, bench tests of motors and scale, then real pills, then two or three local families.
   </div>
 
   <!--
@@ -48,6 +48,35 @@
     and write <img src="name.jpg" alt="short description">.
     Tags: <span class="tag">build</span>, <span class="tag">test</span>, <span class="tag fail">problem</span>
   -->
+
+  <article class="entry">
+    <time>14 December 2026</time>
+    <h3>The app gets safer, and families decide who sees their data</h3>
+    <span class="tag">build</span>
+    <p>Invite codes now expire after 7 days, the phone PIN locks for longer after each wrong try, and passwords must be at least 10 characters and not common ones. The database rules that protect every circle are now checked by 19 automatic tests each time I change them.</p>
+    <p>A circle's medicines and doses stay private to the family. If they want help from me, the person who created the circle can turn on read-only access for the administrator, and every time I open their data a note appears on their page. A cookie and data notice explains what the app keeps in the browser.</p>
+  </article>
+
+  <article class="entry">
+    <time>December 2026</time>
+    <h3>First v2 print: the first layer would not stick</h3>
+    <span class="tag fail">problem</span><span class="tag">test</span>
+    <p>The raft lifted the whole part and the first layer came off the plate. Fixes for the next try: a clean, levelled plate, no raft but a 5 mm brim, a slower first layer (25–30 mm/s), the bed at 60 °C and the fan off for the first three layers.</p>
+  </article>
+
+  <article class="entry">
+    <time>December 2026</time>
+    <h3>v2.1: printable, with sensors and its own firmware</h3>
+    <span class="tag">build</span>
+    <p>v2.1 keeps the Geneva drive, but its 22 parts are shaped to print flat on the plate without supports, and 84 automatic checks pass on the print files. I placed the sensors in the CAD model and wrote the ESP32-S3 firmware that talks to the app, plus a simulator that runs it on a computer before the hardware is ready.</p>
+  </article>
+
+  <article class="entry">
+    <time>1 – 7 December 2026</time>
+    <h3>v1.4 failed, so I started again</h3>
+    <span class="tag fail">problem</span><span class="tag">decision</span>
+    <p>v1.4 could not be assembled: the inside was unreachable and the PLA motor mounts were very fragile. Prints needed so many supports that they failed or fused, and the slicer reported errors. Instead of patching it I redesigned the box from zero (v2.0): a separate shell, a central frame that everything mounts on from outside, and new gears.</p>
+  </article>
 
   <article class="entry">
     <time>28 November 2026</time>
@@ -97,7 +126,8 @@
   <h2>Try it</h2>
   <ul class="links">
     <li><a href="https://tigrisxvi.github.io/blistra/">Web app (demo mode, no account needed)</a></li>
-    <li><a href="../modello-3d/v13.html">Interactive 3D model, v1.3</a></li>
+    <li><a href="../modello-3d/v21.html">Interactive 3D model, v2.1</a></li>
+    <li><a href="https://github.com/tigrisXVI/s-pill-the-tea/tree/main/v21">v2.1 print files, firmware and simulations</a></li>
     <li><a href="https://github.com/tigrisXVI/s-pill-the-tea">CAD, simulations and print files on GitHub</a></li>
   </ul>
 </main>

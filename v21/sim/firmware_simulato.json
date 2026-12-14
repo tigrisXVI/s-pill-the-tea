@@ -1,0 +1,8 @@
+{
+ "v2.1 completo (RTC, registro, sensore manovella)": {"anni": 50, "dosi_anno": 1460, "prese_pct": 89.29, "saltate_anno": 156.38, "miste_anno": 36.30, "spezzate_anno": 37.50, "in_ritardo_anno": 70.04, "saltate_senza_che_il_caregiver_lo_sappia_anno": 0.80},
+ "v2.1 + sensore nel bicchierino": {"anni": 50, "dosi_anno": 1459, "prese_pct": 89.46, "saltate_anno": 153.78, "miste_anno": 0.02, "spezzate_anno": 16.72, "in_ritardo_anno": 49.36, "saltate_senza_che_il_caregiver_lo_sappia_anno": 0.70},
+ "senza orologio DS3231": {"anni": 50, "dosi_anno": 1458, "prese_pct": 89.13, "saltate_anno": 158.48, "miste_anno": 35.02, "spezzate_anno": 35.70, "in_ritardo_anno": 67.08, "saltate_senza_che_il_caregiver_lo_sappia_anno": 0.52},
+ "senza sensore della manovella": {"anni": 50, "dosi_anno": 1458, "prese_pct": 24.67, "saltate_anno": 1098.50, "miste_anno": 8.74, "spezzate_anno": 8.34, "in_ritardo_anno": 44.64, "saltate_senza_che_il_caregiver_lo_sappia_anno": 0.34},
+ "senza registro in memoria": {"anni": 50, "dosi_anno": 1459, "prese_pct": 7.72, "saltate_anno": 1346.72, "miste_anno": 2.84, "spezzate_anno": 2.06, "in_ritardo_anno": 37.04, "saltate_senza_che_il_caregiver_lo_sappia_anno": 0.12},
+ "v2.1 completo, pillole difficili (5% di cadute storte)": {"anni": 50, "dosi_anno": 1459, "prese_pct": 88.28, "saltate_anno": 171.00, "miste_anno": 35.28, "spezzate_anno": 35.88, "in_ritardo_anno": 71.32, "saltate_senza_che_il_caregiver_lo_sappia_anno": 0.62}
+}

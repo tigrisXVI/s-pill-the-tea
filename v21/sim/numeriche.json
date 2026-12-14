@@ -1,0 +1,518 @@
+{
+ "croce": {
+  "giro_manovella_s": 6.11,
+  "ruota_in_moto_s": 2.65,
+  "velocita_croce_max_gradi_s": 15.5,
+  "rapporto_max": 0.262,
+  "coppia_ruota_mNm": {
+   "attrito_anello": 13.6,
+   "sbilanciamento": 8.4,
+   "asse": 0.42,
+   "finecorsa": 3.0,
+   "inerzia": 0.03,
+   "totale": 25.4
+  },
+  "coppia_manovella_mNm": 6.67,
+  "margine_per_frequenza": {
+   "100": 5.1,
+   "200": 4.6,
+   "300": 4.2,
+   "400": 3.7,
+   "500": 3.2,
+   "600": 2.8,
+   "700": 2.3,
+   "800": 1.9,
+   "900": 1.4,
+   "1000": 0.9
+  },
+  "profilo": {
+   "beta": [
+    -78.0,
+    -74.9,
+    -71.8,
+    -68.6,
+    -65.5,
+    -62.4,
+    -59.3,
+    -56.2,
+    -53.0,
+    -49.9,
+    -46.8,
+    -43.7,
+    -40.6,
+    -37.4,
+    -34.3,
+    -31.2,
+    -28.1,
+    -25.0,
+    -21.8,
+    -18.7,
+    -15.6,
+    -12.5,
+    -9.4,
+    -6.2,
+    -3.1,
+    0.0,
+    3.1,
+    6.2,
+    9.4,
+    12.5,
+    15.6,
+    18.7,
+    21.8,
+    25.0,
+    28.1,
+    31.2,
+    34.3,
+    37.4,
+    40.6,
+    43.7,
+    46.8,
+    49.9,
+    53.0,
+    56.2,
+    59.3,
+    62.4,
+    65.5,
+    68.6,
+    71.8,
+    74.9,
+    78.0
+   ],
+   "theta": [
+    -12.0,
+    -11.982,
+    -11.926,
+    -11.832,
+    -11.698,
+    -11.524,
+    -11.309,
+    -11.051,
+    -10.751,
+    -10.408,
+    -10.021,
+    -9.592,
+    -9.121,
+    -8.608,
+    -8.055,
+    -7.463,
+    -6.834,
+    -6.171,
+    -5.475,
+    -4.75,
+    -3.999,
+    -3.227,
+    -2.436,
+    -1.632,
+    -0.818,
+    0.0,
+    0.818,
+    1.632,
+    2.436,
+    3.227,
+    3.999,
+    4.75,
+    5.475,
+    6.171,
+    6.834,
+    7.463,
+    8.055,
+    8.608,
+    9.121,
+    9.592,
+    10.021,
+    10.408,
+    10.751,
+    11.051,
+    11.309,
+    11.524,
+    11.698,
+    11.832,
+    11.926,
+    11.982,
+    12.0
+   ],
+   "omega": [
+    0.01,
+    0.69,
+    1.41,
+    2.15,
+    2.9,
+    3.68,
+    4.47,
+    5.27,
+    6.07,
+    6.89,
+    7.7,
+    8.5,
+    9.29,
+    10.07,
+    10.82,
+    11.53,
+    12.21,
+    12.84,
+    13.42,
+    13.94,
+    14.39,
+    14.77,
+    15.07,
+    15.29,
+    15.42,
+    15.46,
+    15.42,
+    15.29,
+    15.07,
+    14.77,
+    14.39,
+    13.94,
+    13.42,
+    12.84,
+    12.21,
+    11.53,
+    10.82,
+    10.07,
+    9.29,
+    8.5,
+    7.7,
+    6.89,
+    6.07,
+    5.27,
+    4.47,
+    3.68,
+    2.9,
+    2.15,
+    1.41,
+    0.69,
+    0.01
+   ]
+  },
+  "forza_perno_N": 0.62,
+  "pressione_fessura_MPa": 0.049,
+  "velocita_strisciamento_mm_s": 11.1,
+  "PV_MPa_m_s": 0.000544,
+  "giri_anno": 1606
+ },
+ "tolleranze": {
+  "ruota_bloccata_sulla_barretta": 0.0,
+  "spostamento_bordo_ruota_mm_p50_p99": [
+   0.65,
+   0.9
+  ],
+  "ruota_tocca_coperchio": 0.0009,
+  "croce_tocca_anello": 0.0,
+  "manovella_entra_forzata": 0.231,
+  "gioco_angolare_manovella_gradi_p50": 1.14,
+  "perno_stretto_in_fessura": 0.0,
+  "disco_blocco_struscia": 0.0017,
+  "divisori_toccano_anello": 0.0003
+ },
+ "pesata": {
+  "nV_per_mg": 25.8,
+  "rumore_campione_mg": 1.94,
+  "casi": {
+   "1 x 12 mg": {
+    "finestra_mg": 4.6,
+    "accetta_giusta": 0.9976,
+    "vede_mancante": 1.0,
+    "vede_in_piu": 1.0
+   },
+   "1 x 90 mg": {
+    "finestra_mg": 7.0,
+    "accetta_giusta": 0.9974,
+    "vede_mancante": 1.0,
+    "vede_in_piu": 1.0
+   },
+   "90 + 12 mg": {
+    "finestra_mg": 7.1,
+    "accetta_giusta": 0.9978,
+    "vede_mancante": 0.9845,
+    "vede_in_piu": 0.9775
+   },
+   "3 x 500 mg": {
+    "finestra_mg": 31.5,
+    "accetta_giusta": 0.9972,
+    "vede_mancante": 1.0,
+    "vede_in_piu": 1.0
+   },
+   "3 x 500 + 12 mg (stessa ruota)": {
+    "finestra_mg": 31.5,
+    "accetta_giusta": 0.9952,
+    "vede_mancante": 0.0144,
+    "vede_in_piu": 0.0698
+   },
+   "Augmentin + 90 mg": {
+    "finestra_mg": 33.7,
+    "accetta_giusta": 0.9972,
+    "vede_mancante": 1.0,
+    "vede_in_piu": 1.0
+   },
+   "2 Augmentin + 250 + 90 + 12 mg": {
+    "finestra_mg": 48.5,
+    "accetta_giusta": 0.9975,
+    "vede_mancante": 0.0101,
+    "vede_in_piu": 0.0138
+   },
+   "3 x 500 mg | 12 mg nell'altra ruota": {
+    "prima": {
+     "finestra_mg": 31.5,
+     "accetta_giusta": 0.9968,
+     "vede_mancante": 1.0,
+     "vede_in_piu": 1.0
+    },
+    "seconda": {
+     "finestra_mg": 4.6,
+     "accetta_giusta": 0.9976,
+     "vede_mancante": 1.0,
+     "vede_in_piu": 1.0
+    }
+   }
+  },
+  "assestamento": {
+   "freccia 0.15 mm": {
+    "f_Hz": 107.3,
+    "assestamento_s": 0.68
+   },
+   "freccia 0.25 mm": {
+    "f_Hz": 83.1,
+    "assestamento_s": 0.88
+   },
+   "freccia 0.35 mm": {
+    "f_Hz": 70.2,
+    "assestamento_s": 1.04
+   }
+  }
+ },
+ "stabilita": {
+  "massa_totale_g": 1143,
+  "baricentro_mm": [
+   2.6,
+   -0.2,
+   60.0
+  ],
+  "angolo_ribaltamento_gradi": {
+   "avanti": 44.7,
+   "indietro": 50.4,
+   "lato": 41.3
+  },
+  "forza_orizzontale_sul_tetto_per_ribaltarla_N": {
+   "avanti": 3.96,
+   "indietro": 4.85,
+   "lato": 3.52
+  },
+  "senza_piastra_acciaio": {
+   "massa_g": 770,
+   "angoli": {
+    "avanti": 39.3,
+    "indietro": 34.6,
+    "lato": 31.0
+   }
+  },
+  "masse_principali": {
+   "piastra acciaio": 372,
+   "01_piede": 109,
+   "04b_fiancata_dx": 58,
+   "04a_fiancata_sx": 58,
+   "viti e dadi": 45,
+   "02a_piastra_motore_sx": 41,
+   "02b_piastra_motore_dx": 40,
+   "motore sx": 33,
+   "motore dx": 33,
+   "06a_ruota_sx": 29,
+   "06b_ruota_dx": 29,
+   "12_pannello_dietro": 29
+  },
+  "filamento_g": 589
+ },
+ "cella": {
+  "fondo_scala_N": 0.98,
+  "sovraccarichi": {
+   "dito che preme sul davanti della vaschetta (10 N)": {
+    "forza_N": 21.8,
+    "volte_il_fondo_scala": 22.2,
+    "protetta_dal_fermo": "si se il fermo tocca prima di 1.5 x fondo scala"
+   },
+   "dito sul perno (10 N)": {
+    "forza_N": 10.0,
+    "volte_il_fondo_scala": 10.2,
+    "protetta_dal_fermo": "si se il fermo tocca prima di 1.5 x fondo scala"
+   },
+   "servo bloccato (SG90 1.8 kg*cm, leva 24 mm)": {
+    "forza_N": 7.4,
+    "volte_il_fondo_scala": 7.5,
+    "protetta_dal_fermo": "si se il fermo tocca prima di 1.5 x fondo scala"
+   },
+   "bicchierino urtato contro la vaschetta (5 N)": {
+    "forza_N": 5.0,
+    "volte_il_fondo_scala": 5.1,
+    "protetta_dal_fermo": "si se il fermo tocca prima di 1.5 x fondo scala"
+   }
+  },
+  "gioco_fermi_mm": 0.4,
+  "verifica_gioco": {
+   "freccia a fondo scala 0.15 mm": {
+    "fermo_scatta_a_x_fondo_scala": 2.67,
+    "sicuro": false
+   },
+   "freccia a fondo scala 0.2 mm": {
+    "fermo_scatta_a_x_fondo_scala": 2.0,
+    "sicuro": false
+   },
+   "freccia a fondo scala 0.25 mm": {
+    "fermo_scatta_a_x_fondo_scala": 1.6,
+    "sicuro": false
+   },
+   "freccia a fondo scala 0.3 mm": {
+    "fermo_scatta_a_x_fondo_scala": 1.33,
+    "sicuro": true
+   },
+   "freccia a fondo scala 0.35 mm": {
+    "fermo_scatta_a_x_fondo_scala": 1.14,
+    "sicuro": true
+   }
+  }
+ },
+ "termica": {
+  "potenza_motore_acceso_W": 0.64,
+  "temperatura_max_sempre_acceso_C": 53.8,
+  "temperatura_max_solo_in_moto_C": 26.4,
+  "PLA_si_ammorbidisce_C": 55,
+  "nota": "la croce tiene ferma la ruota: le bobine si possono spegnere sempre a motore fermo"
+ },
+ "anno": {
+  "firmware v2.0 (senza RTC, senza registro)": {
+   "dosi": 5840000,
+   "doppie": 0.0,
+   "saltate": 23.59,
+   "fuori_orario": 0.54,
+   "guasti_non_segnalati": 26.58
+  },
+  "firmware v2.1 (RTC DS3231, registro NVS, heartbeat, sblocco)": {
+   "dosi": 5840000,
+   "doppie": 0.0,
+   "saltate": 7.06,
+   "fuori_orario": 0.78,
+   "guasti_non_segnalati": 0.0
+  }
+ },
+ "stampa": {
+  "pezzi": {
+   "01_piede": {
+    "grammi": 109.0,
+    "minuti": 169,
+    "materiale": "PLA"
+   },
+   "02a_piastra_motore_sx": {
+    "grammi": 40.5,
+    "minuti": 65,
+    "materiale": "PLA"
+   },
+   "02b_piastra_motore_dx": {
+    "grammi": 39.6,
+    "minuti": 64,
+    "materiale": "PLA"
+   },
+   "04a_fiancata_sx": {
+    "grammi": 58.2,
+    "minuti": 98,
+    "materiale": "PLA"
+   },
+   "04b_fiancata_dx": {
+    "grammi": 58.2,
+    "minuti": 98,
+    "materiale": "PLA"
+   },
+   "06a_ruota_sx": {
+    "grammi": 29.5,
+    "minuti": 51,
+    "materiale": "PETG o PLA"
+   },
+   "06b_ruota_dx": {
+    "grammi": 29.5,
+    "minuti": 51,
+    "materiale": "PETG o PLA"
+   },
+   "18a_croce_malta_sx": {
+    "grammi": 22.9,
+    "minuti": 37,
+    "materiale": "PETG"
+   },
+   "18b_croce_malta_dx": {
+    "grammi": 22.9,
+    "minuti": 37,
+    "materiale": "PETG"
+   },
+   "19a_manovella_sx": {
+    "grammi": 1.4,
+    "minuti": 5,
+    "materiale": "PETG"
+   },
+   "19b_manovella_dx": {
+    "grammi": 1.4,
+    "minuti": 5,
+    "materiale": "PETG"
+   },
+   "07a_coperchio_oblo_sx": {
+    "grammi": 23.7,
+    "minuti": 36,
+    "materiale": "PETG trasparente se c'e'"
+   },
+   "07b_coperchio_oblo_dx": {
+    "grammi": 23.7,
+    "minuti": 36,
+    "materiale": "PETG trasparente se c'e'"
+   },
+   "14_vaschetta_pesata": {
+    "grammi": 6.9,
+    "minuti": 16,
+    "materiale": "PETG o PLA"
+   },
+   "15_blocchetto_cella": {
+    "grammi": 6.6,
+    "minuti": 16,
+    "materiale": "PLA"
+   },
+   "16_forcella": {
+    "grammi": 1.0,
+    "minuti": 10,
+    "materiale": "PLA"
+   },
+   "17_bicchierino": {
+    "grammi": 20.8,
+    "minuti": 41,
+    "materiale": "PLA"
+   },
+   "11_pannello_davanti": {
+    "grammi": 19.4,
+    "minuti": 31,
+    "materiale": "PLA"
+   },
+   "12_pannello_dietro": {
+    "grammi": 28.7,
+    "minuti": 46,
+    "materiale": "PLA"
+   },
+   "13_tetto": {
+    "grammi": 25.5,
+    "minuti": 40,
+    "materiale": "PLA"
+   },
+   "23_cappuccio_pulsante": {
+    "grammi": 4.4,
+    "minuti": 10,
+    "materiale": "PLA"
+   },
+   "24_leva_servo": {
+    "grammi": 0.3,
+    "minuti": 1,
+    "materiale": "PLA"
+   },
+   "00_prova_giochi_T0": {
+    "grammi": 13.2,
+    "minuti": 27,
+    "materiale": "PLA"
+   }
+  },
+  "totale_grammi": 587,
+  "totale_ore": 16.5
+ }
+}

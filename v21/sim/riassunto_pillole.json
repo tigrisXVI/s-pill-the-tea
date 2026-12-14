@@ -1,0 +1,50 @@
+{
+ "G_base": {
+  "giuste": 47,
+  "dosi": 48,
+  "perc": 97.9,
+  "motivi": {
+   "rimasta nella vaschetta": 1
+  }
+ },
+ "G_piccole": {
+  "giuste": 31,
+  "dosi": 32,
+  "perc": 96.9,
+  "motivi": {
+   "rimbalzata o rotolata fuori": 1
+  }
+ },
+ "G_grandi": {
+  "giuste": 22,
+  "dosi": 24,
+  "perc": 91.7,
+  "motivi": {
+   "rimasta nella vaschetta": 1,
+   "pillola di un altro scomparto": 1
+  }
+ },
+ "G_tavolo3": {
+  "giuste": 30,
+  "dosi": 32,
+  "perc": 93.8,
+  "motivi": {
+   "rimbalzata o rotolata fuori": 2
+  }
+ },
+ "G_varco22": {
+  "giuste": 24,
+  "dosi": 24,
+  "perc": 100.0,
+  "motivi": {}
+ },
+ "G_appiccicose": {
+  "giuste": 20,
+  "dosi": 24,
+  "perc": 83.3,
+  "motivi": {
+   "rimasta nella vaschetta": 3,
+   "incastrata nella ruota": 1
+  }
+ }
+}

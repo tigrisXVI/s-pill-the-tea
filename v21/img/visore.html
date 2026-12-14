@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S-pill the tea v2.1 – modello 3D</title>
+<meta name="claude:search" content="Visore 3D interattivo di un dispenser di pillole stampabile in 3D con due ruote a 14 scomparti mosse da croci di Malta, vaschetta pesata e bicchierino. Si gira il modello, si apre l'esploso, si guarda ai raggi X e si anima una dose. Modello CAD tipo viewer three.js.">
+<style>
+  :root { --bg:#eef4f6; --ink:#10233a; --soft:#5a6c7d; --panel:rgba(255,255,255,.88); --line:#d3e0e7; --accent:#0e9f7a; --chip:#f2f7f9; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#0c141c; --ink:#e7eff4; --soft:#97a9b8; --panel:rgba(18,28,39,.88); --line:#26384a; --chip:#16222e; } }
+  html,body { margin:0; height:100%; background:var(--bg); color:var(--ink); font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  #stage { position:fixed; inset:0; }
+  .panel { position:fixed; left:12px; right:12px; bottom:12px; max-width:560px; margin:0 auto; background:var(--panel); backdrop-filter:blur(10px);
+           border:1px solid var(--line); border-radius:16px; padding:12px 14px; box-shadow:0 10px 30px rgba(16,35,58,.12); }
+  h1 { position:fixed; top:12px; left:16px; margin:0; font-size:17px; font-weight:700; letter-spacing:.2px; }
+  h1 small { display:block; font-weight:500; color:var(--soft); font-size:13px; }
+  .row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+  button { border:1px solid var(--line); background:var(--chip); color:var(--ink); border-radius:999px; padding:8px 14px; font:inherit; cursor:pointer; min-height:40px; }
+  button.on { background:var(--accent); color:#fff; border-color:var(--accent); }
+  label { color:var(--soft); font-size:13px; display:flex; align-items:center; gap:8px; flex:1; min-width:180px; }
+  input[type=range] { flex:1; accent-color:var(--accent); }
+  #stato { margin-top:8px; font-size:13px; color:var(--soft); min-height:18px; }
+  #tip { position:fixed; pointer-events:none; background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:4px 8px; font-size:13px; display:none; }
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<h1>S-pill the tea v2.1<small>tutti i pezzi stampabili senza supporti · tocca un pezzo per il nome</small></h1>
+<div class="panel">
+  <div class="row">
+    <button id="bDose">Anima una dose</button>
+    <button id="bX">Raggi X</button>
+    <button id="bG">Togli il guscio</button>
+    <button id="bR">Vista</button>
+  </div>
+  <div class="row" style="margin-top:10px">
+    <label>Esploso <input id="sEx" type="range" min="0" max="1" step="0.01" value="0"></label>
+  </div>
+  <div id="stato">Trascina per girare, pizzica per ingrandire.</div>
+</div>
+<div id="tip"></div>
+<script src="visore_dati.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+const D = window.SPILL, M = D.meta;
+const stage = document.getElementById('stage');
+const renderer = new THREE.WebGLRenderer({ antialias:true, alpha:true, preserveDrawingBuffer:true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+stage.appendChild(renderer.domElement);
+const scene = new THREE.Scene();
+const cam = new THREE.PerspectiveCamera(32, 1, 5, 5000);
+const ctr = new OrbitControls(cam, renderer.domElement);
+ctr.target.set(0, 90, 0); ctr.enableDamping = true;
+function vistaIniziale(){ cam.position.set(260, 210, 330); ctr.target.set(-5, 88, 0); ctr.update(); }
+vistaIniziale();
+scene.add(new THREE.HemisphereLight(0xffffff, 0x8899aa, 1.6));
+const dl = new THREE.DirectionalLight(0xffffff, 1.6); dl.position.set(200, 400, 300); scene.add(dl);
+const dl2 = new THREE.DirectionalLight(0xffffff, 0.6); dl2.position.set(-300, 100, -200); scene.add(dl2);
+
+function b64(s, T){ const b = atob(s); const u = new Uint8Array(b.length); for (let i=0;i<b.length;i++) u[i]=b.charCodeAt(i); return new T(u.buffer); }
+
+// gruppi che si muovono: ruota+croce (sx, dx) attorno all'asse, manovelle, vaschetta
+const piv = {};
+function pivotGroup(key, x, y){ const g = new THREE.Group(); g.position.set(x, y, 0); scene.add(g); piv[key] = g; return g; }
+pivotGroup('ruota1', M.XA, M.ZA); pivotGroup('ruota-1', M.XA, M.ZA);
+pivotGroup('man1', M.crank['1'][0], M.crank['1'][1]); pivotGroup('man-1', M.crank['-1'][0], M.crank['-1'][1]);
+pivotGroup('vasc', M.rod[0], M.rod[1]);
+
+const meshes = [];
+for (const p of D.parts) {
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.BufferAttribute(b64(p.v, Float32Array), 3));
+  geo.setIndex(new THREE.BufferAttribute(b64(p.f, Uint32Array), 1));
+  geo.computeVertexNormals();
+  const mat = new THREE.MeshStandardMaterial({ color:p.col, roughness:.55, metalness:.05, side:THREE.DoubleSide, transparent:true, opacity:1 });
+  const m = new THREE.Mesh(geo, mat);
+  m.userData = p;
+  let parent = scene, off = [0,0];
+  if (p.grp === 'ruota' || p.grp === 'croce') { parent = piv['ruota' + p.side]; off = [M.XA, M.ZA]; }
+  else if (p.grp === 'manovella' || p.grp === 'albero') { parent = piv['man' + p.side]; off = M.crank[String(p.side)]; }
+  else if (p.grp === 'vaschetta') { parent = piv['vasc']; off = M.rod; }
+  m.position.set(-off[0], -off[1], 0);
+  parent.add(m);
+  // direzione dell'esploso
+  geo.computeBoundingBox(); const c = new THREE.Vector3(); geo.boundingBox.getCenter(c);
+  const e = new THREE.Vector3(0, 0, 0);
+  if (p.grp === 'guscio') e.set(c.x * 0.6, (p.id.startsWith('13') ? 90 : 0), c.z * 2.2);
+  else if (p.grp === 'ruota' || p.grp === 'croce' || p.grp === 'manovella') e.set(0, 0, Math.sign(c.z) * ({ruota:70, croce:45, manovella:28}[p.grp] || 30));
+  else if (p.grp === 'struttura') e.set(0, 0, Math.sign(c.z) * 14);
+  else if (p.grp === 'vaschetta') e.set(25, 25, 0);
+  else if (p.grp === 'bicchierino') e.set(70, 0, 0);
+  else if (p.grp === 'piede') e.set(0, -40, 0);
+  else if (p.grp === 'elettronica') e.set(c.x < -55 ? -60 : 0, 0, 0);
+  m.userData.base = m.position.clone(); m.userData.ex = e;
+  meshes.push(m);
+}
+
+// cinematica della croce di Malta (come in spill_v21.geneva_state, verso +1)
+const lim = 90 - 180 / M.N, P = 360 / M.N;
+function geneva(phi){
+  const beta = ((180 + phi + 180) % 360) - 180;
+  if (Math.abs(beta) <= lim) { const b = beta * Math.PI/180; const th = Math.atan2(M.R*Math.sin(b), M.C - M.R*Math.cos(b)) * 180/Math.PI; return -th - P/2; }
+  return phi < 180 ? 0 : -P;
+}
+let anim = null, passi = 0;
+function setPose(phi, tray){
+  for (const s of [1, -1]) {
+    piv['man' + s].rotation.z = phi * Math.PI/180;
+    piv['ruota' + s].rotation.z = (geneva(phi) - passi * P) * Math.PI/180;
+  }
+  piv['vasc'].rotation.z = tray * Math.PI/180;
+}
+setPose(0, M.rest);
+const stato = document.getElementById('stato');
+document.getElementById('bDose').onclick = () => { anim = { t0: performance.now() }; stato.textContent = 'La manovella fa un giro: la croce porta lo scomparto al varco.'; };
+
+function tick(now){
+  if (anim) {
+    const t = (now - anim.t0) / 1000;           // 3 volte piu' veloce del vero
+    if (t < 2.04) setPose(t / 2.04 * 360, M.rest);
+    else if (t < 2.9) { setPose(360, M.rest); stato.textContent = 'Le pillole cadono nella vaschetta: la cella le pesa.'; }
+    else if (t < 3.5) { setPose(360, M.rest - (M.rest + M.tilt) * (t - 2.9) / 0.6); stato.textContent = 'Peso giusto: il servo alza la coda e la vaschetta versa nel bicchierino.'; }
+    else if (t < 4.3) setPose(360, -M.tilt);
+    else if (t < 4.8) setPose(360, -M.tilt + (M.rest + M.tilt) * (t - 4.3) / 0.5);
+    else { passi += 1; setPose(0, M.rest); anim = null; stato.textContent = 'Dose finita. Scomparti usati: ' + passi + ' su 14.'; }
+  }
+  ctr.update(); renderer.render(scene, cam); requestAnimationFrame(tick);
+}
+function resize(){ const w = innerWidth, h = innerHeight; renderer.setSize(w, h); cam.aspect = w/h; cam.updateProjectionMatrix(); }
+addEventListener('resize', resize); resize(); requestAnimationFrame(tick);
+
+// esploso, raggi X, guscio
+document.getElementById('sEx').oninput = (ev) => { const k = +ev.target.value; for (const m of meshes) m.position.copy(m.userData.base).addScaledVector(m.userData.ex, k); };
+let xr = false, sg = true;
+document.getElementById('bX').onclick = (ev) => { xr = !xr; ev.target.classList.toggle('on', xr);
+  for (const m of meshes) if (['guscio','struttura','piede'].includes(m.userData.grp)) { m.material.opacity = xr ? .16 : 1; m.material.depthWrite = !xr; } };
+document.getElementById('bG').onclick = (ev) => { sg = !sg; ev.target.classList.toggle('on', !sg);
+  for (const m of meshes) if (m.userData.grp === 'guscio') m.visible = sg; };
+document.getElementById('bR').onclick = vistaIniziale;
+
+// nome del pezzo al tocco
+const ray = new THREE.Raycaster(), tip = document.getElementById('tip');
+renderer.domElement.addEventListener('pointerup', (ev) => {
+  const r = renderer.domElement.getBoundingClientRect();
+  ray.setFromCamera(new THREE.Vector2((ev.clientX - r.left) / r.width * 2 - 1, -(ev.clientY - r.top) / r.height * 2 + 1), cam);
+  const hit = ray.intersectObjects(meshes.filter(m => m.visible && m.material.opacity > .5), false)[0];
+  if (hit) { tip.textContent = hit.object.userData.nome; tip.style.left = ev.clientX + 12 + 'px'; tip.style.top = ev.clientY - 10 + 'px'; tip.style.display = 'block'; setTimeout(() => tip.style.display = 'none', 1800); }
+});
+window.__pose = (phi, tray, ex, x, g) => { setPose(phi, tray); document.getElementById('sEx').value = ex; document.getElementById('sEx').oninput({target:{value:ex}});
+  if (x !== xr) document.getElementById('bX').click(); if (g !== sg) document.getElementById('bG').click(); };
+window.__cam = (px,py,pz,tx,ty,tz) => { cam.position.set(px,py,pz); ctr.target.set(tx,ty,tz); ctr.update(); };
+window.__ready = true;
+</script>
+</body>
+</html>
